@@ -158,6 +158,7 @@ The assistant mirrors the owner's language (pt-BR or English) and states the per
 - Agent tools run on a read-only DB session with bound parameters; transaction descriptions are treated as untrusted data in the prompt (injection defense in depth).
 - Data leaves the VPS only to Pluggy (regulated), Anthropic (transaction snippets in context), and the messaging provider. Logs carry transaction ids, never descriptions or amounts.
 - Nightly `sqlite3 .backup` to an off-box target (phase 3).
+- Supply chain: every dependency runs in the process that holds all secrets and the ledger, so the dependency set stays minimal — no package for what a few dozen reviewed lines can do (hence the hand-written Pluggy client). `uv.lock` (with hashes) is committed, Docker and CI install with `uv sync --locked`, and upgrades are deliberate, reviewed changes rather than automatic.
 
 ---
 
